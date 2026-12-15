@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para el amor de mi vida 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2d0b4e 0%, #5c1a8c 50%, #3b0d59 100%);
+      color: #261638;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de corazones flotantes */
+    .corazones-fondo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .corazon-flotante {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      opacity: 0.65;
+      animation: flotar 8s infinite ease-in;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Tarjeta principal */
+    .tarjeta {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(250, 245, 255, 0.96);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 15px 40px rgba(18, 4, 33, 0.55);
+      border: 2px solid #d4b8ff;
+    }
+
+    .encabezado {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .corazones-top {
+      font-size: 28px;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+
+    .titulo {
+      font-size: 24px;
+      color: #5c1a8c;
+      font-weight: 800;
+    }
+
+    /* Reproductor de música */
+    .caja-musica {
+      background: linear-gradient(135deg, #efe2ff, #e2caff);
+      border: 2px solid #a675ff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(106, 27, 154, 0.12);
+    }
+
+    .info-cancion {
+      font-size: 15px;
+      font-weight: bold;
+      color: #4a1272;
+      margin-bottom: 10px;
+    }
+
+    .boton-musica {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      background: linear-gradient(90deg, #7b1fa2, #9c27b0);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 5px 15px rgba(123, 31, 162, 0.35);
+    }
+
+    .boton-musica:hover {
+      transform: scale(1.04);
+      box-shadow: 0 7px 20px rgba(123, 31, 162, 0.5);
+    }
+
+    .estado-musica {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #521b7a;
+    }
+
+    /* Marco de la foto */
+    .marco-foto {
+      background: #e9d8ff;
+      border: 2px solid #a675ff;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 22px;
+      box-shadow: inset 0 0 12px rgba(106, 27, 154, 0.1);
+    }
+
+    .marco-foto img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    /* Carta / Mensaje */
+    .mensaje {
+      text-align: left;
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: #2b1840;
+      padding: 4px 6px;
+    }
+
+    .mensaje p {
+      margin-bottom: 16px;
+    }
+
+    .frase-destacada {
+      background: #f1e5ff;
+      border-left: 4px solid #7b1fa2;
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: #4a1272;
+      margin: 18px 0;
+    }
+
+    .cierre {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #6a1b9a;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px dashed #c49eff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Corazones animados en el fondo -->
+  <div class="corazones-fondo" id="fondoCorazones"></div>
+
+  <div class="tarjeta">
+    <div class="encabezado">
+      <div class="corazones-top">💖 🧒🏽 👧🏽 🌈 ✨</div>
+      <div class="titulo">Para el hombre que conquistó mi corazón</div>
+    </div>
+
+    <!-- Caja de Música -->
+    <div class="caja-musica">
+      <div class="info-cancion">🎶 "Como un loco estoy de ti enamorado" 🎶</div>
+      <button type="button" class="boton-musica" id="btnMusica" onclick="alternarMusica()">
+        ▶️ Reproducir nuestra canción
+      </button>
+      <div class="estado-musica" id="estadoMusica">Toca el botón para escuchar la canción mientras lees</div>
+
+      <!-- Reproduce cancion.mp3 alojado junto a index.html -->
+      <audio id="reproductorMusica" preload="metadata" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <!-- Foto -->
+    <div class="marco-foto">
+      <img src="https://drive.google.com/thumbnail?id=1BPxTTAZaG9P_ih_8c72Tsu7PbPg5W3hT&sz=w1000" alt="Foto para mi amor">
+    </div>
+
+    <!-- Dedicatoria -->
+    <div class="mensaje">
+      <p>Contigo descubrí lo que significa amar de verdad: amar sin orgullo, sin vergüenza y sin miedo a decir cuánto siento por ti. Me inspiras a ser mejor persona cada día.</p>
+
+      <div class="frase-destacada">
+        "De que me gustas es verdad, de que te quiero es verdad... como un loco estoy de ti enamorado." 💖
+      </div>
+
+      <p>Quiero que sepas 😏 que te amo mucho y no sabes cuánto; te amo como no tienes idea. Es inexplicable, las palabras se quedan cortas para expresar todo el amor que siento por ti. Eres el hombre 🧒🏽 por el que más mi corazón 🫀 ha sentido, con el que quiero estar siempre y de quien no me quiero apartar nunca.</p>
+
+      <p>Aunque seamos jóvenes, tengo el deseo de estar a tu lado y compartir cada momento contigo. Le pido a Dios siempre que nuestra relación sea linda y duradera, que me dures para siempre. Eres el hombre que conquistó mi alma y mi corazón, el que le devolvió mi alma alegre al cuerpo, el que hizo que mis días grises fueran de colores 🌈. Me enamoré 😻 de ti porque me demostraste que el amor 💖 verdadero sí existe, pero sobre todo por ese enorme corazón que tienes ✨.</p>
+
+      <p>Mi corazón 😘, mi chikito precioso, mi vida, mi amorcito, el más lindo 😍, wapote 😉, divino 😏, corazón de melocotón 🫠, mi chikibeibi, mailov, el amor 🤤 de mi vida 😽, mi razón de vivir 😼, hermoso, divino, chulo 🔥, papacito, bombón, preciosote 🫦.</p>
+
+      <div class="cierre">Te amo 💖🧒🏽👧🏽</div>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById("reproductorMusica");
+    const btn = document.getElementById("btnMusica");
+    const estado = document.getElementById("estadoMusica");
+
+    audio.addEventListener("error", () => {
+      estado.innerHTML = "⚠️ No se encontró o no se pudo leer <b>cancion.mp3</b>. Verifica que esté en la misma carpeta que <b>index.html</b> y que la página esté abierta desde un servidor o GitHub Pages.";
+    });
+
+    function alternarMusica() {
+      if (audio.paused) {
+        audio.load();
+        audio.play().then(() => {
+          btn.innerHTML = "⏸️ Pausar canción";
+          estado.textContent = "Reproduciendo \"Si Quieres\" - Juan Gabriel... 💖";
+        }).catch(() => {
+          estado.innerHTML = "⚠️ No se pudo iniciar la reproducción. Sube <b>cancion.mp3</b> junto a <b>index.html</b> a tu repositorio <b>dedicatoria</b> en GitHub y abre el enlace de GitHub Pages en el navegador.";
+        });
+      } else {
+        audio.pause();
+        btn.innerHTML = "▶️ Reproducir nuestra canción";
+        estado.textContent = "Música en pausa";
+      }
+    }
+
+    // Generar corazones flotantes 💖 en el fondo
+    const contenedor = document.getElementById("fondoCorazones");
+    for (let i = 0; i < 16; i++) {
+      const corazon = document.createElement("div");
+      corazon.className = "corazon-flotante";
+      corazon.textContent = "💖";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (6 + Math.random() * 6) + "s";
+      corazon.style.animationDelay = (Math.random() * 5) + "s";
+      contenedor.appendChild(corazon);
+    }
+  </script>
+</body>
+</html>
