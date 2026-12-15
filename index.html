@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mariposas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>El Mundo de las Mariposas</h1>
+  </header>
+
+  <div class="contenido">
+    <p><strong><em>"Si las mariposas vuelan, el amor también debe volar, ligero, libre y eterno."</em></strong></p>
+
+    <p>Las mariposas son símbolos de transformación y belleza. Existen miles de especies con colores y formas únicas.</p>
+    
+    <div class="galeria">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Morpho_peleides_10zz.jpg" alt="Mariposa azul">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg" alt="Mariposa monarca">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/MG_0230-DN-clear.jpg/960px-MG_0230-DN-clear.jpg" alt="Mariposa macaón">
+    </div>
+
+    <p><strong><em>"Las mariposas nos enseñan que el amor no se guarda, se comparte mutuamente, se expande y se cuida, y que en su danza de colores y el cielo se refleja la dicha de estar con quien amas."</em></strong></p>
+  </div>
+
+  <div id="miModal" class="modal">
+    <span class="cerrar">&times;</span>
+    <img class="modal-contenido" id="imgExpandida">
+  </div>
+
+  <footer>
+    <p>© 2026 Página creada por Mariana</p>
+  </footer>
+
+  <script>
+    const modal = document.getElementById("miModal");
+    const imgExpandida = document.getElementById("imgExpandida");
+    const imagenes = document.querySelectorAll(".galeria img");
+    const botonCerrar = document.querySelector(".cerrar");
+
+    // Al hacer clic en una foto, se abre en grande
+    imagenes.forEach(img => {
+      img.addEventListener("click", function() {
+        modal.style.display = "block";
+        imgExpandida.src = this.src; // Copia la imagen que clickeaste
+      });
+    });
+
+    // Cerrar al hacer clic en la "X"
+    botonCerrar.addEventListener("click", function() {
+      modal.style.display = "none";
+    });
+
+    // Cerrar al hacer clic en cualquier parte del fondo difuminado
+    modal.addEventListener("click", function(evento) {
+      if (evento.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
